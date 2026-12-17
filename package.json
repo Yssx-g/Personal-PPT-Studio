@@ -1,0 +1,6 @@
+{
+  "name":"personal-ppt-studio","version":"1.0.0","private":true,
+  "engines":{"node":">=22.12"},
+  "scripts":{"build":"node studio.cjs","test":"node --test tests/*.test.cjs","verify":"python3 tools/verify.py build/demo --render"},
+  "dependencies":{"@napi-rs/canvas":"0.1.100","pptxgenjs":"4.0.1","sharp":"0.35.6"}
+}
