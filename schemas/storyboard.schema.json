@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "claim_id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$(?![\\s\\S])"
+          },
+          "visual": {
+            "enum": [
+              "cover",
+              "metric",
+              "chart",
+              "image",
+              "table"
+            ]
+          },
+          "seconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "notes": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "transition": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "id",
+          "question",
+          "claim_id",
+          "visual",
+          "seconds",
+          "notes",
+          "transition"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "slides"
+  ],
+  "additionalProperties": false
+}

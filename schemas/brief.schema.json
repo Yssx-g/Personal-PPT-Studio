@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "audience": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "goal": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scenario": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "pages": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "theme": {
+      "enum": [
+        "academic",
+        "technology",
+        "business",
+        "minimal"
+      ]
+    },
+    "network": {
+      "const": false
+    },
+    "editable": {
+      "const": true
+    },
+    "narrative": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "title",
+    "audience",
+    "goal",
+    "scenario",
+    "seconds",
+    "pages",
+    "theme",
+    "network",
+    "editable",
+    "narrative"
+  ],
+  "additionalProperties": false
+}
