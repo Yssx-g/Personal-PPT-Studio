@@ -1,0 +1,16 @@
+{
+  "font": "Noto Sans CJK SC",
+  "bg": "#FFFFFF",
+  "ink": "#191919",
+  "muted": "#525252",
+  "accent": "#B23319",
+  "sizes": {
+    "hero": 68,
+    "title": 44,
+    "subtitle": 30,
+    "heading": 32,
+    "body": 26,
+    "metric": 76,
+    "caption": 22
+  }
+}
