@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>演示工作台 · Personal PPT Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="identity"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#15594d"/><path d="M7 8H25V21H7ZM16 21V25M12 25H20M11 12H18M11 16H21" fill="none" stroke="white" stroke-width="1.7"/></svg><h1>演示工作台</h1><span class="badge">未终审</span></div>
+  <nav><span id="version"></span><span id="dirty"></span><button id="reset" disabled>撤销全部</button><button class="primary" id="save" disabled>保存新版本</button></nav>
+</header>
+<main>
+  <aside class="story">
+    <div class="bar"><h2>故事板 <small id="total"></small></h2><div><button id="up" title="向前移动本页" aria-label="向前移动本页">↑</button><button id="down" title="向后移动本页" aria-label="向后移动本页">↓</button></div></div>
+    <div id="pages" aria-label="拖动页面调整顺序"></div>
+  </aside>
+  <section class="center">
+    <div class="bar tools"><span id="title"></span><nav><label for="history">历史版本</label><select id="history"></select><button id="compare" aria-pressed="false">对照</button><button id="restore">恢复</button></nav></div>
+    <div id="stage">
+      <figure><figcaption id="caption"></figcaption><div id="canvas" class="frame"><img id="image" draggable="false" alt="当前页"><div id="marks"></div><i id="marquee" hidden></i></div></figure>
+      <figure id="old" hidden><figcaption id="oldCaption"></figcaption><div class="frame"><img id="before" alt="旧版本同页"><span id="missing" hidden>该版本没有此页</span></div></figure>
+    </div>
+    <div class="hint"><span>点击或拖框选择元素</span><span>1280 × 720 px</span></div>
+    <div class="exports"><span id="downloadLabel"></span><nav><a id="pptx">PPTX ↓</a><a id="html">HTML ↓</a><a id="archive">归档 ZIP ↓</a></nav></div>
+  </section>
+  <aside class="inspector">
+    <div class="bar"><h2>元素属性</h2><span id="count"></span></div>
+    <div class="fields">
+      <label>当前元素<select id="elements"></select></label>
+      <label id="copyLabel" hidden>可见文案<textarea id="copy" rows="5"></textarea></label>
+      <fieldset id="geometry"><legend>位置与尺寸 · px</legend><div class="coords">
+        <label>X<input type="number" step="any"></label><label>Y<input type="number" step="any"></label>
+        <label>宽<input type="number" step="any"></label><label>高<input type="number" step="any"></label>
+      </div></fieldset>
+      <button id="undoElement">还原此元素</button>
+      <fieldset class="locks"><legend>本页锁定</legend>
+        <label><input type="checkbox" value="content">文案内容</label>
+        <label><input type="checkbox" value="layout">布局位置</label>
+        <label><input type="checkbox" value="assets">图片素材</label>
+      </fieldset>
+      <p>底图为已保存版本。修改坐标时显示新边框，保存后重新渲染文案与画面。</p>
+    </div>
+  </aside>
+</main>
+<footer role="status" aria-live="polite" id="status">正在读取本地版本…</footer>
+</body></html>
